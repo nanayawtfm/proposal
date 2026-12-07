@@ -1,0 +1,346 @@
+:root {
+  /* colors */
+  --sky: #1b1030;
+  --sky-2: #2c1640;
+  --card: #fff7f5;
+  --ink: #2a1630;
+  --muted: #7a6070;
+  --rose: #ff4d7e;
+  --rose-soft: #ffd3df;
+  --gold: #ffc861;
+
+  /* fonts */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --radius: 24px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: radial-gradient(120% 90% at 50% 0%, var(--sky-2), var(--sky) 70%) fixed;
+  background-color: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px max(16px, env(safe-area-inset-left));
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  min-height: 460px;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 10vw, 54px);
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 em { color: var(--rose); }
+
+p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #4a3448;
+}
+
+button { font: inherit; cursor: pointer; border: 0; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* photo in a polaroid frame */
+.polaroid {
+  margin: -6px auto 4px;
+  width: 100%;
+  max-width: 300px;
+  background: #fff;
+  padding: 10px 10px 34px;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -12px rgba(42, 22, 48, 0.45);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--rose-soft);
+}
+
+.story-video {
+  width: 100%;
+  max-width: 300px;
+  margin: 4px auto 8px;
+  padding: 10px 10px 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgba(42, 22, 48, 0.45);
+}
+
+.story-video video {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: var(--rose-soft);
+  border-radius: 3px;
+}
+
+.story-video figcaption {
+  padding: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.spacer { flex: 1; }
+
+/* bottom navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dots { display: flex; gap: 6px; }
+.dots span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 4px;
+  background: var(--rose-soft);
+  transition: all 0.3s ease;
+}
+.dots span.on { background: var(--rose); width: 20px; }
+
+.next {
+  background: var(--ink);
+  color: var(--card);
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.next:hover { background: #3d2245; }
+.next:active { transform: scale(0.96); }
+
+.back {
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 4px;
+}
+
+/* question screen */
+.kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--rose);
+  margin-bottom: -8px;
+}
+
+.ask-zone {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+}
+
+.btn-yes {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  z-index: 2;
+  background: var(--rose);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 15px 38px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -8px var(--rose);
+}
+
+.btn-no {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  background: #efe3e7;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 999px;
+  white-space: nowrap;
+  touch-action: none;
+  transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1), top 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-no.moved { transform: none; }
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  min-height: 20px;
+}
+
+/* yes screen */
+.yes-card {
+  max-width: 680px;
+  min-height: 0;
+  text-align: center;
+}
+
+.yes-message {
+  margin-top: -8px;
+}
+
+.whatsapp-prompt {
+  font-size: 15px;
+}
+
+.whatsapp-cta {
+  align-self: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -8px var(--rose);
+  transition: transform 0.15s ease;
+}
+
+.whatsapp-cta:hover {
+  transform: translateY(-2px);
+}
+
+.whatsapp-cta:active {
+  transform: scale(0.97);
+}
+
+.whatsapp-cta:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.yes-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.yes-photo,
+.yes-video {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgba(42, 22, 48, 0.35);
+}
+
+.yes-video {
+  padding: 8px 8px 6px;
+  overflow: visible;
+  border-radius: 6px;
+  transform: rotate(2deg);
+}
+
+.yes-photo img,
+.yes-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--rose-soft);
+}
+
+.yes-video video {
+  border-radius: 3px;
+}
+
+.yes-photo figcaption,
+.yes-video figcaption {
+  padding: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+@media (max-width: 400px) {
+  .yes-card {
+    padding: 24px 18px;
+  }
+
+  .yes-media {
+    gap: 10px;
+  }
+}
